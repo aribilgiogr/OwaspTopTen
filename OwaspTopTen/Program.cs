@@ -1,8 +1,12 @@
+using Serilog;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // 1. A09:2025 - Security Logging and Alerting Failures
 // Loglama (Günlükleme) servislerinin eklenmesi.
-builder.Services.AddLogging();
+// builder.Services.AddLogging();
+
+builder.Host.UseSerilog((context, configuration) => configuration.ReadFrom.Configuration(context.Configuration));
 
 // 2. A07:2025 - Authentication Failures & A01:2025 - Broken Access Control
 // Kimlik doðrulama ve yetkilendirme servislerinin eklenmesi.
